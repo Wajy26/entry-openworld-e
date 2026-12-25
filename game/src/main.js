@@ -351,6 +351,34 @@ function render(t) {
       c.beginPath(); c.moveTo(x, y); c.lineTo(x + 18 + R() * 26, y); c.stroke();
     }
   }
+  if (st.mode === 'walk') {
+    // dense foreground market floor: cobble rows, runner diamonds, petals
+    const R = rng(2026);
+    for (let row = 0; row < 7; row++) {
+      const y = 548 + row * 30, wdt = 54 + row * 16;
+      for (let x = -30 + (row % 2) * 34; x < W + 40; x += wdt) {
+        c.strokeStyle = 'rgba(58,30,50,0.42)'; c.lineWidth = 2.4;
+        c.beginPath(); c.ellipse(x + R() * 10, y + R() * 5, wdt * 0.44, 11 + row * 1.7, 0, 0, Math.PI); c.stroke();
+        c.strokeStyle = 'rgba(255,214,150,0.20)';
+        c.beginPath(); c.ellipse(x, y - 3, wdt * 0.34, 8 + row, 0, Math.PI, Math.PI * 2); c.stroke();
+      }
+    }
+    poly(c, [[548, 720], [640, 516], [732, 720]], 'rgba(201,59,120,0.34)', false);
+    for (let i = 0; i < 6; i++) {
+      const y = 556 + i * 30, s = 10 + i * 4;
+      poly(c, [[640, y - s], [640 + s, y], [640, y + s], [640 - s, y]], i % 2 ? 'rgba(255,179,64,0.75)' : 'rgba(18,128,145,0.75)', false);
+    }
+    for (let i = 0; i < 90; i++) circ(c, R() * W, 536 + R() * 178, 2.4 + R() * 3.6, [PAL.marigold, PAL.coral, PAL.magenta, PAL.cream][i % 4], false);
+    // long sunset shadows + foreground crates, jars, rugs framing corners
+    poly(c, [[70, 720], [330, 566], [410, 566], [250, 720]], 'rgba(36,19,50,0.26)', false);
+    poly(c, [[1030, 720], [870, 566], [950, 566], [1210, 720]], 'rgba(36,19,50,0.26)', false);
+    paintStall(c, 58, 742, 270, 991, 'SPICES');
+    paintStall(c, 1222, 742, 270, 992, 'LANTERNS');
+    paintProp({ kind: 'jars', seed: 7 }, { x: 318, y: 716, s: 17 });
+    paintProp({ kind: 'crate', seed: 8 }, { x: 962, y: 716, s: 17 });
+    paintProp({ kind: 'rug', seed: 9 }, { x: 420, y: 718, s: 16 });
+    paintProp({ kind: 'rug', seed: 10 }, { x: 862, y: 718, s: 16 });
+  }
   lanternStrings(t);
   paintCourier(c, 640, courierY, st.mode === 'glide' ? 336 : 318, st.mode, t, st.lean || 0);
 
